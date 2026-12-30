@@ -1,0 +1,12 @@
+---
+title: "Introducing Atlas Guides"
+date: "2026-08-24"
+author: "Atlas Editorial"
+excerpt: "A daylight-first editorial theme demonstrating dual light/dark tokens and static MDX rendering."
+cover_image: "/og.png"
+tags: ["release", "design-tokens"]
+---
+
+## Design tokens without runtime CSS-in-JS
+
+Atlas Guides defines its light and dark palettes as a plain TypeScript `BrandSkin` object. At render time, `skinToCss()` emits CSS custom properties directly into the root layout `<head>`, while Vitest verifies every text/surface pair meets WCAG 2.2 AA contrast ratios.

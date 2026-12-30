@@ -1,0 +1,20 @@
+---
+title: "Multi-Site Monorepo Architecture"
+date: "2026-08-20"
+author: "Atlas Editorial"
+excerpt: "How to structure shared packages and thin Next.js shells without coupling tenant databases."
+tags: ["architecture", "monorepo"]
+---
+
+## One workspace, isolated production tenants
+
+Each directory under `sites/` is a minimal Next.js App Router shell that imports four shared packages:
+
+| Package | Responsibility |
+| --- | --- |
+| `@starter/site-config` | Zod-validated site config and WCAG AA CSS skin tokens |
+| `@starter/next-config` | Static export (`output: "export"`), MDX, and package transpilation |
+| `@starter/content` | Local MDX loaders for `content/guides/` and `content/blog/` |
+| `@starter/supabase` | Isolated per-site browser/server clients and session helpers |
+
+Because every site builds to its own `dist/` directory and connects to its own Supabase project, a schema change or deployment in one site never risks leaking data from another.

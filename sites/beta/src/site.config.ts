@@ -1,0 +1,91 @@
+import { defineSiteConfig, type BrandSkin } from "@starter/site-config";
+
+export const siteConfig = defineSiteConfig({
+  id: "beta",
+  brand: {
+    name: "Beacon Docs",
+    tagline: "Dark-first technical references for edge-deployed apps",
+    author: "Beacon Engineering",
+    colors: {
+      primary: "#10B981",
+      primaryDark: "#059669",
+      primaryLight: "#34D399",
+      primaryText: "#6EE7B7",
+    },
+    primaryColor: "#10B981",
+    logoPath: "/logo.svg",
+    faviconPath: "/favicon.ico",
+  },
+  domain: {
+    apex: "beacon-docs.example.com",
+    wwwSubdomain: false,
+    cloudflareCustomDomains: ["https://beacon-docs.example.com"],
+  },
+  cloudflare: {
+    projectName: "beacon-docs",
+    environments: {
+      production: "main",
+      preview: "*",
+    },
+  },
+  supabase: {
+    urlEnvVar: "NEXT_PUBLIC_SUPABASE_URL",
+    anonKeyEnvVar: "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+    schema: "public",
+  },
+  seo: {
+    titleTemplate: "%s | Beacon Docs",
+    defaultTitle: "Beacon Docs — Edge Engineering Reference",
+    defaultDescription:
+      "Dark-first documentation hub powered by shared Turborepo packages and isolated Supabase tenants.",
+    defaultOgImagePath: "/og.png",
+    keywords: ["cloudflare", "supabase", "mdx", "documentation"],
+    rssTitle: "Beacon Docs Feed",
+    robots: "index,follow",
+  },
+  routes: {
+    home: "/",
+    guides: "/guides",
+    guideDetail: "/guides/[slug]",
+    blog: "/blog",
+    blogPost: "/blog/[slug]",
+  },
+});
+
+export const betaSkin: BrandSkin = {
+  id: "beta",
+  darkOnly: true,
+  light: {
+    bg: "#090D10",
+    surface: "#11171C",
+    surface2: "#182128",
+    border: "#27343E",
+    text: "#F1F5F9",
+    textMuted: "#B6C2CE",
+    accent: "#34D399",
+    accentFill: "#10B981",
+    onAccent: "#052E16",
+    accentText: "#6EE7B7",
+    ok: "#34D399",
+    okText: "#6EE7B7",
+    warn: "#FBBF24",
+    warnText: "#FDE68A",
+    bad: "#F87171",
+    badText: "#FCA5A5",
+    washAccent: "#064E3B",
+    washOk: "#064E3B",
+    washBad: "#7F1D1D",
+    washWarn: "#78350F",
+    trace: "#34D399",
+    band: "#0F2922",
+    onBand: "#ECFDF5",
+    shadowCard: "0 2px 8px rgba(0, 0, 0, 0.5)",
+  },
+  radiusCard: "8px",
+  radiusButton: "6px",
+  radiusChip: "6px",
+  fontBody: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+  fontDisplay: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
+  fontMono: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
+  themeColor: { light: "#090D10" },
+};

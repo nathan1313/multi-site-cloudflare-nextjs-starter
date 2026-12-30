@@ -1,0 +1,15 @@
+---
+title: "Deploying Static Exports to Cloudflare Pages"
+date: "2026-08-18"
+author: "Atlas Editorial"
+excerpt: "Wire each site directory to its own Cloudflare Pages project with zero shared runtime state."
+tags: ["cloudflare", "deployment"]
+---
+
+## Build output contract
+
+Every site uses `createNextConfig(siteId)`, which emits static HTML, CSS, and JS into `sites/<id>/dist`.
+
+1. Connect your repository in Cloudflare Pages and create one project per site.
+2. Set the build command to `pnpm --filter @starter/site-alpha build` and the output directory to `sites/alpha/dist`.
+3. Add the site-specific `NEXT_PUBLIC_*` environment variables from `.env.example`.

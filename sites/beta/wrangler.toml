@@ -1,0 +1,8 @@
+# Cloudflare Pages configuration for Beacon Docs (sites/beta)
+# Deploy locally after `pnpm --filter @starter/site-beta build`:
+#   npx wrangler pages deploy ./dist --project-name beacon-docs
+
+name = "beacon-docs"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]

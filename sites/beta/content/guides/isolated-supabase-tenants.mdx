@@ -1,0 +1,15 @@
+---
+title: "Isolated Supabase Tenants per Site"
+date: "2026-08-21"
+author: "Beacon Engineering"
+excerpt: "Why one Supabase project per site eliminates cross-tenant session and RLS bugs."
+tags: ["supabase", "security"]
+---
+
+## URL-level tenant boundaries
+
+Instead of tagging every table with a `site_id` column and praying no query omits the filter, each site in this starter connects to its own Supabase project:
+
+- Distinct Auth user pools and JWT issuers per site
+- Independent backups, extensions, and migration rollouts
+- Simpler Row Level Security (RLS) policies scoped strictly to `auth.uid()`

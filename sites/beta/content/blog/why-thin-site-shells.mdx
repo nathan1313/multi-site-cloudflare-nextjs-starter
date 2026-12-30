@@ -1,0 +1,11 @@
+---
+title: "Why Thin Site Shells Scale Better Than Forks"
+date: "2026-08-26"
+author: "Beacon Engineering"
+excerpt: "Keep each site focused on brand identity, domain config, and content while packages evolve once."
+tags: ["monorepo", "operations"]
+---
+
+## One fix, every site upgraded
+
+When you upgrade Next.js, tighten frontmatter validation, or add a new Supabase session guard in `packages/*`, every site in `sites/*` picks up the change on the very next build — without cherry-picking commits across separate repositories.

@@ -1,0 +1,17 @@
+---
+title: "Automated WCAG Contrast Testing for Brand Skins"
+date: "2026-08-19"
+author: "Beacon Engineering"
+excerpt: "Catch low-contrast token regressions in unit tests before a redesign reaches production."
+tags: ["accessibility", "tokens"]
+---
+
+## Contrast as a unit test
+
+`@starter/site-config` exports `skinContrastPairs()` and `contrastRatio()`. Every demo site runs a Vitest check verifying:
+
+| Surface Pair | Minimum Ratio |
+| --- | --- |
+| Body and muted text on background / cards | `4.5:1` (WCAG AA) |
+| Accent links and status badges on washes | `4.5:1` (WCAG AA) |
+| Focus rings and primary button fills | `3.0:1` (WCAG AA graphics) |

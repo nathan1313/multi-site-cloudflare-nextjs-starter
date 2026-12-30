@@ -1,0 +1,13 @@
+---
+title: "Production Launch Checklist"
+slug: "launch-checklist"
+date: "2026-08-25"
+author: "Docs Team"
+excerpt: "Verify DNS, Supabase RLS policies, and WCAG contrast before going live."
+tags: ["deployment", "checklist"]
+---
+
+## Pre-flight checks
+
+1. Run `pnpm verify` across the workspace.
+2. Confirm per-site `NEXT_PUBLIC_*` env vars are set in Cloudflare Pages.

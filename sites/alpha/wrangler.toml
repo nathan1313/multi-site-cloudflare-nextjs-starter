@@ -1,0 +1,8 @@
+# Cloudflare Pages configuration for Atlas Guides (sites/alpha)
+# Deploy locally after `pnpm --filter @starter/site-alpha build`:
+#   npx wrangler pages deploy ./dist --project-name atlas-guides
+
+name = "atlas-guides"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]

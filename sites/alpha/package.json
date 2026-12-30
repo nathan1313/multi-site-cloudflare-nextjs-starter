@@ -1,0 +1,34 @@
+{
+  "name": "@starter/site-alpha",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Atlas Guides — Demo thin-shell Next.js site (light + dark skin) consuming @starter/* packages.",
+  "scripts": {
+    "dev": "next dev --webpack -p 3001",
+    "build": "next build --webpack",
+    "start": "next start -p 3001",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "16.3.0",
+    "@starter/content": "workspace:*",
+    "@starter/next-config": "workspace:*",
+    "@starter/site-config": "workspace:*",
+    "@starter/supabase": "workspace:*",
+    "next": "16.3.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^20",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
