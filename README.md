@@ -4,32 +4,20 @@ A config-driven **Turborepo + pnpm** monorepo starter for running multiple indep
 
 ## Architecture
 
-```text
-                    +---------------------------------------------------+
-                    |              Shared @starter/* Packages           |
-                    |                                                   |
-                    |  @starter/site-config   Zod config + WCAG skins   |
-                    |  @starter/next-config   Static export + MDX       |
-                    |  @starter/content       MDX blog & guides loader  |
-                    |  @starter/supabase      Isolated client/auth SDK  |
-                    +-------------------------+-------------------------+
-                                              |
-                     +------------------------+------------------------+
-                     |                                                 |
-                     v                                                 v
-      +-----------------------------+                   +-----------------------------+
-      |   sites/alpha               |                   |   sites/beta                |
-      |   "Atlas Guides"            |                   |   "Beacon Docs"             |
-      |   Light + Dark theme        |                   |   Dark-only theme           |
-      |   content/{blog,guides}/    |                   |   content/{blog,guides}/    |
-      +--------------+--------------+                   +--------------+--------------+
-                     |                                                 |
-                     v                                                 v
-      +-----------------------------+                   +-----------------------------+
-      | Cloudflare Pages: alpha     |                   | Cloudflare Pages: beta      |
-      | Supabase Project: alpha-db  |                   | Supabase Project: beta-db   |
-      | Stripe Account:   alpha     |                   | Stripe Account:   beta      |
-      +-----------------------------+                   +-----------------------------+
+```mermaid
+flowchart TD
+    subgraph SHARED["Shared Workspace Packages (@starter/*)"]
+        SC["@starter/site-config (Zod Schema + WCAG AA Skins)"]
+        NC["@starter/next-config (Static Export + MDX)"]
+        CT["@starter/content (MDX Blog & Guides Loader)"]
+        SB["@starter/supabase (Isolated Client & Auth SDK)"]
+    end
+
+    SHARED --> ALPHA["sites/alpha (Atlas Guides — Light + Dark)"]
+    SHARED --> BETA["sites/beta (Beacon Docs — Dark-Only)"]
+
+    ALPHA --> A_INFRA["Cloudflare Pages: alpha · Supabase: alpha-db · Stripe: alpha"]
+    BETA --> B_INFRA["Cloudflare Pages: beta · Supabase: beta-db · Stripe: beta"]
 ```
 
 ### Why Thin Site Shells + Isolated Tenants?
